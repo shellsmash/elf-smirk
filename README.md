@@ -3,7 +3,6 @@
 [![Twitter Follow](https://img.shields.io/badge/follow-%40JBPlatform-1DA1F2?logo=twitter)](https://twitter.com/JBPlatform)
 [![Developers Forum](https://img.shields.io/badge/JetBrains%20Platform-Join-blue)][jb:forum]
 
-> [!WARNING]
 > **Work in Progress / Still in Testing:** `AndroidStudioPreviewExporter` is actively under development and testing. Preview surface discovery, image extraction, and scale normalization rely on IDE preview internals that may behave differently across Android Studio versions and are subject to change.
 
 ## Overview
