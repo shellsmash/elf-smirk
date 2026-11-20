@@ -5,6 +5,8 @@ build
 
 /build
 
+!/build/libs
+
 
 *.iml
 .run
