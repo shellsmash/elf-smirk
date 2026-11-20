@@ -5,7 +5,7 @@ build
 
 /build
 
-!/build/libs/*
+!build/libs/
 
 
 *.iml
