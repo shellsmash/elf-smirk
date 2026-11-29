@@ -33,6 +33,8 @@
         <errorHandler implementation="com.intellij.diagnostic.JetBrainsMarketplaceErrorReportSubmitter"/>
         <toolWindow id="MyToolWindow" factoryClass="com.aspe.MyToolWindowFactory"
                     icon="AllIcons.Toolwindows.ToolWindowPalette"/>
+
+        <postStartupActivity implementation="com.aspe.PreviewToolbarStartupActivity"/>
     </extensions>
     <extensions defaultExtensionNs="org.jetbrains.kotlin">
         <supportsKotlinPluginMode supportsK2="true"/>
@@ -42,6 +44,7 @@
             <add-to-group group-id="ToolsMenu" anchor="last"/>
             <keyboard-shortcut keymap="$default" first-keystroke="shift meta alt J"/>
         </action>
+
         <action id="QuickExportPreviews"
                 class="com.aspe.QuickExportAction"
                 icon="AllIcons.Actions.Download">
