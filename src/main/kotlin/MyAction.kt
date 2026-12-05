@@ -13,9 +13,7 @@ internal class MyAction : DumbAwareAction() {
 
     override fun actionPerformed(event: AnActionEvent) {
         Messages.showMessageDialog(
-            event.project,
-            "HelloWorld!",
-        "My First Action",
-        Messages.getInformationIcon())
+            event.project, "HelloWorld!", "My First Action", Messages.getInformationIcon()
+        )
     }
 }

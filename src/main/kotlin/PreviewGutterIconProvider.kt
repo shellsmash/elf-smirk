@@ -1,12 +1,9 @@
 package com.aspe
-import com.intellij.codeInsight.daemon.LineMarkerInfo
-import com.intellij.codeInsight.daemon.LineMarkerProvider
-import com.intellij.icons.AllIcons
+
 import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.application.ApplicationManager
-import com.intellij.openapi.editor.markup.GutterIconRenderer
 import com.intellij.openapi.fileChooser.FileChooser
 import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory
 import com.intellij.openapi.fileEditor.FileEditor
@@ -15,16 +12,11 @@ import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.Messages
 import com.intellij.openapi.vfs.LocalFileSystem
 import com.intellij.openapi.wm.ToolWindowManager
-import com.intellij.psi.PsiElement
-import org.jetbrains.kotlin.psi.KtAnnotationEntry
-import org.jetbrains.kotlin.psi.KtNamedFunction
-import org.jetbrains.uast.kotlin.nameElement
-import java.awt.Component as AwtComponent
 import java.awt.RenderingHints
 import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO
-import javax.swing.Icon
+import java.awt.Component as AwtComponent
 
 data class ExportedPreviewComponent(
     val name: String,
@@ -103,7 +95,6 @@ class QuickExportAction(
     }
 
 
-
     private fun collectLivePreviewCaptures(project: Project): List<LivePreviewCapture> {
         val surfaces = mutableListOf<Any>()
 
@@ -143,7 +134,11 @@ class QuickExportAction(
                     for (mgr in invokeListGetter(surface, "getSceneManagers")) {
                         addAll(invokeListGetter(mgr, "getSceneViews"))
                         invokeZeroArg(mgr, "getSceneView")?.let { add(it) }
-                        if (invokeZeroArg(mgr, "getSceneView") == null && invokeListGetter(mgr, "getSceneViews").isEmpty()) {
+                        if (invokeZeroArg(mgr, "getSceneView") == null && invokeListGetter(
+                                mgr,
+                                "getSceneViews"
+                            ).isEmpty()
+                        ) {
                             add(mgr)
                         }
                     }

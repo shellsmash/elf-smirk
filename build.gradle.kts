@@ -22,3 +22,12 @@ dependencies {
         jetbrainsRuntime()
     }
 }
+
+tasks{
+    runIde{
+        jvmArgumentProviders += CommandLineArgumentProvider{
+            listOf("-Didea.properties.file=./idea.properties")
+        }
+    }
+}
+

@@ -40,15 +40,15 @@
         <supportsKotlinPluginMode supportsK2="true"/>
     </extensions>
     <actions>
-        <action id="com.aspe.MyAction" class="com.aspe.MyAction">
-            <add-to-group group-id="ToolsMenu" anchor="last"/>
-            <keyboard-shortcut keymap="$default" first-keystroke="shift meta alt J"/>
-        </action>
+<!--        <action id="com.aspe.MyAction" class="com.aspe.MyAction">-->
+<!--            <add-to-group group-id="ToolsMenu" anchor="last"/>-->
+<!--            <keyboard-shortcut keymap="$default" first-keystroke="shift meta alt J"/>-->
+<!--        </action>-->
 
-        <action id="QuickExportPreviews"
-                class="com.aspe.QuickExportAction"
-                icon="AllIcons.Actions.Download">
-            <add-to-group group-id="MainToolbarRight" anchor="first"/>
-        </action>
+<!--        <action id="QuickExportPreviews"-->
+<!--                class="com.aspe.QuickExportAction"-->
+<!--                icon="AllIcons.Actions.Download">-->
+<!--            <add-to-group group-id="MainToolbarRight" anchor="first"/>-->
+<!--        </action>-->
     </actions>
 </idea-plugin>
