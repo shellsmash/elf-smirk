@@ -19,9 +19,11 @@ import com.intellij.ui.dsl.builder.impl.interactiveComponent
 import com.intellij.util.ui.UIUtil
 import org.jetbrains.jewel.bridge.JewelComposePanelWrapper
 import java.awt.AWTEvent
+import java.awt.Component
 import java.awt.Toolkit
 import java.awt.event.ContainerEvent
 import javax.swing.JComponent
+import javax.swing.JLayeredPane
 import javax.swing.JPanel
 
 class PreviewToolbarInjector(
@@ -64,7 +66,7 @@ class PreviewToolbarInjector(
 
     private fun injectIntoExistingToolbars(root: JComponent) {
 //        val toolbars = UIUtil.findComponentsOfType(root, ActionToolbarImpl::class.java)
-        val windows = UIUtil.findComponentsOfType(root, WorkBench::class.java)
+        val windows = UIUtil.findComponentsOfType(root, JLayeredPane::class.java)
 //        logger.debug("[elf-smirk] Found ${toolbars.size} ActionToolbarImpl(s) under ${root.javaClass.name}")
 
         /**
@@ -78,9 +80,9 @@ class PreviewToolbarInjector(
 
 
         for (window in windows) {
-            if(!window.name.isNullOrEmpty()){
-                val children = UIUtil.findComponentOfType((window.components.first() as WorkBenchLoadingPanel).interactiveComponent,
-                    JewelComposePanelWrapper::class.java)
+            if(window::class.java.simpleName.equals("JBLayeredPane")){
+                val children = UIUtil.findComponentOfType(window,
+                    JBViewport::class.java)
                 children?.let {
                     for (child in it.components) {
                         logger.debug("")
