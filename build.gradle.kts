@@ -7,16 +7,20 @@ plugins {
 }
 
 // Read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin.html
+val localIdePath = providers.gradleProperty("localIdePath").orNull
+
 dependencies {
     testImplementation(libs.junit)
 
-    // IntelliJ Platform Gradle Plugin Dependencies Extension - read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-dependencies-extension.html
     intellijPlatform {
-//        intellijIdea("2026.2.4")
-        local("/Applications/Android Studio.app")
+        if (localIdePath != null) {
+            local(localIdePath)
+        } else {
+            // Replaces with the local Android Studio path.
+            intellijIdea("2026.2.4")
+        }
         testFramework(TestFrameworkType.Platform)
 
-        // Add plugin dependencies for compilation here:
         bundledPlugin("org.jetbrains.kotlin")
         bundledPlugin("org.jetbrains.android")
         jetbrainsRuntime()
