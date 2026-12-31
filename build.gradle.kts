@@ -17,7 +17,7 @@ dependencies {
             local(localIdePath)
         } else {
             // Replaces with the local Android Studio path.
-            androidStudio("2026.2.4")
+            androidStudio("2026.2.3.1")
         }
         testFramework(TestFrameworkType.Platform)
 
